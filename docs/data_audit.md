@@ -46,3 +46,30 @@
 | 50%   |     18       |       3       |           312     |                3.7     |           35       |               49      |            4.1      |        41      |                588     |          13       |               298.5   |           0        |
 | 75%   |     20       |       5       |           430     |                5.4     |           42       |               59      |            4.4      |        53      |                755     |          15       |               355     |           0        |
 | max   |     23       |       9       |          8874     |               14       |           80       |              290      |            5        |        65      |               1309     |          22       |               963     |           1        |
+
+## 4. Data Cleaning Results
+
+| Metric                     |   Value |
+|:---------------------------|--------:|
+| Original rows              | 4080    |
+| Duplicate rows removed     |   80    |
+| Restaurant ratings imputed |  165    |
+| Customer ages imputed      |  189    |
+| Restaurant rating median   |    4.1  |
+| Customer age median        |   41    |
+| High-value orders flagged  |  410    |
+| High-value orders (%)      |   10.25 |
+| Final rows                 | 4000    |
+| Final columns              |   22    |
+| Remaining missing values   |    0    |
+| Duplicate order IDs        |    0    |
+
+## 5. Cleaning Justifications
+
+- Exact duplicate rows were removed while retaining the first occurrence.
+- Order dates were converted to datetime using the explicit DD-MM-YYYY format.
+- Restaurant rating was imputed using the median because it is robust to extreme ratings and provides a representative value.
+- Customer age was imputed using the median because it is robust to extreme values and preserves a whole-year age value in this dataset.
+- Order value outliers were flagged using the 1.5 x IQR rule rather than deleted because expensive orders may represent legitimate customer purchases.
+- Removing these outliers would discard useful business information and reduce the representativeness of the dataset.
+- Imputation statistics and IQR fences were calculated on the complete deduplicated dataset as part of the required data preparation. This is a limitation for subsequent model evaluation.

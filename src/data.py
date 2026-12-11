@@ -210,3 +210,105 @@ def save_eda_report(df, path):
         f.write("- Correlation does not imply causation.\n")
 
     print("EDA report saved successfully")
+
+def clean_orders(df):
+
+    # Step 1: Preserve the original dataset
+    clean_df = df.copy()
+
+    # Step 2: Remove exact duplicate rows
+    clean_df = clean_df.drop_duplicates(keep="first")
+
+    # Step 3: Convert order date to datetime
+    clean_df["order_date"] = pd.to_datetime(
+        clean_df["order_date"],
+        format="%d-%m-%Y"
+    )
+
+    # Step 4: Calculate imputation values
+    rating_median = clean_df["restaurant_rating"].median()
+    age_median = clean_df["customer_age"].median()
+
+    # Step 5: Fill missing values
+    clean_df["restaurant_rating"] = clean_df["restaurant_rating"].fillna(
+        rating_median
+    )
+
+    clean_df["customer_age"] = clean_df["customer_age"].fillna(
+        age_median
+    )
+
+    # Step 6: Calculate IQR fences
+    Q1 = clean_df["order_value_inr"].quantile(0.25)
+    Q3 = clean_df["order_value_inr"].quantile(0.75)
+
+    IQR = Q3 - Q1
+
+    lower_fence = Q1 - 1.5 * IQR
+    upper_fence = Q3 + 1.5 * IQR
+
+    # Step 7: Flag order value outliers
+    clean_df["is_high_value_order"] = (
+        (clean_df["order_value_inr"] < lower_fence) |
+        (clean_df["order_value_inr"] > upper_fence)
+    )
+
+    return clean_df
+
+def save_cleaning_report(df, clean_df, path):
+
+    unique_df = df.drop_duplicates(keep="first")
+
+    summary = pd.DataFrame({
+        "Metric": [
+            "Original rows",
+            "Duplicate rows removed",
+            "Restaurant ratings imputed",
+            "Customer ages imputed",
+            "Restaurant rating median",
+            "Customer age median",
+            "High-value orders flagged",
+            "High-value orders (%)",
+            "Final rows",
+            "Final columns",
+            "Remaining missing values",
+            "Duplicate order IDs"
+        ],
+        "Value": [
+            len(df),
+            len(df) - len(unique_df),
+            unique_df["restaurant_rating"].isnull().sum(),
+            unique_df["customer_age"].isnull().sum(),
+            unique_df["restaurant_rating"].median(),
+            unique_df["customer_age"].median(),
+            clean_df["is_high_value_order"].sum(),
+            clean_df["is_high_value_order"].mean() * 100,
+            clean_df.shape[0],
+            clean_df.shape[1],
+            clean_df.isnull().sum().sum(),
+            clean_df["order_id"].duplicated().sum()
+        ]
+    })
+
+    with open(path, "a", encoding="utf-8") as f:
+
+        f.write("\n\n## 4. Data Cleaning Results\n\n")
+        f.write(summary.to_markdown(index=False))
+
+        f.write("\n\n## 5. Cleaning Justifications\n\n")
+
+        f.write("- Exact duplicate rows were removed while retaining the first occurrence.\n")
+
+        f.write("- Order dates were converted to datetime using the explicit DD-MM-YYYY format.\n")
+
+        f.write("- Restaurant rating was imputed using the median because it is robust to extreme ratings and provides a representative value.\n")
+
+        f.write("- Customer age was imputed using the median because it is robust to extreme values and preserves a whole-year age value in this dataset.\n")
+
+        f.write("- Order value outliers were flagged using the 1.5 x IQR rule rather than deleted because expensive orders may represent legitimate customer purchases.\n")
+
+        f.write("- Removing these outliers would discard useful business information and reduce the representativeness of the dataset.\n")
+
+        f.write("- Imputation statistics and IQR fences were calculated on the complete deduplicated dataset as part of the required data preparation. This is a limitation for subsequent model evaluation.\n")
+
+    print("Cleaning report saved successfully")
