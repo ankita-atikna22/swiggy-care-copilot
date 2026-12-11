@@ -73,3 +73,64 @@
 - Order value outliers were flagged using the 1.5 x IQR rule rather than deleted because expensive orders may represent legitimate customer purchases.
 - Removing these outliers would discard useful business information and reduce the representativeness of the dataset.
 - Imputation statistics and IQR fences were calculated on the complete deduplicated dataset as part of the required data preparation. This is a limitation for subsequent model evaluation.
+
+
+## 6. Feature Engineering Results
+
+| Metric                 |   Value |
+|:-----------------------|--------:|
+| Total rows             | 4000    |
+| Total columns          |   44    |
+| Missing values         |    0    |
+| Duplicate column names |    0    |
+| Weekend orders         | 1146    |
+| Weekend orders (%)     |   28.65 |
+
+### Distance Binning
+
+| distance_band   |   Total Orders |
+|:----------------|---------------:|
+| Medium          |           1725 |
+| Short           |           1525 |
+| Long            |            654 |
+| Very Long       |             96 |
+
+Bin edges in km: 0, 3, 6, 10, infinity.
+Intervals: [0, 3], (3, 6], (6, 10], (10, infinity).
+These bands provide interpretable delivery distance categories.
+
+
+### Ordinal Encoding
+
+| membership_level   |   membership_level_code |
+|:-------------------|------------------------:|
+| Basic              |                       0 |
+| Silver             |                       1 |
+| Gold               |                       2 |
+
+Alphabetical encoding would incorrectly rank Silver above Gold. The explicit mapping preserves the business hierarchy Basic < Silver < Gold.
+
+
+### Derived Feature Correlations
+
+|                     |   Correlation |
+|:--------------------|--------------:|
+| actual_delivery_min |     0.332252  |
+| delay_min           |     0.385903  |
+| delay_ratio         |     0.359182  |
+| value_per_item      |    -0.0157753 |
+
+### One-Hot Encoding
+
+City tier, cuisine category, payment mode and weather are nominal variables without a natural hierarchy. Fixed categories ensure consistent feature columns during training and single-order prediction.
+
+
+### Scaling and Data Leakage
+
+Scaling is deferred until Part B so that the modelling scaler is fitted only on training data. This prevents test-set statistics from influencing the scaling process.
+Cleaning and customer segmentation statistics are computed on all rows by assignment design, which is a known simplification.
+
+
+### Prediction Timing Limitation
+
+Delivery delay features require actual delivery time, so the model is intended for risk assessment when that information is available.
