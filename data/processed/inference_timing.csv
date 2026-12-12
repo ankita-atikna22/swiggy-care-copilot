@@ -1,0 +1,3 @@
+Inference Mode,Orders,Total Time (ms),Time Per Order (ms)
+Real-time,100,447.2506250021979,4.472506250021979
+Batch,4000,37.41154103772715,0.009352885259431787
