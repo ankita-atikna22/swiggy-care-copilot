@@ -1,0 +1,596 @@
+[
+    {
+        "case": 1,
+        "user_message": "ORD000266 was delivered so late, what do I get? (promised 30, actual 134 minutes)",
+        "answer": "Order ORD000266 was delivered in 134 minutes against a promised 30 minutes. It arrived 104 minutes late. Your order qualifies for a 100 INR wallet credit. [P01]",
+        "trace": [
+            {
+                "thought": "Verify that the requested order exists.",
+                "action": "get_order_details",
+                "action_input": {
+                    "order_id": "ORD000266"
+                },
+                "observation": {
+                    "order_id": "ORD000266",
+                    "city": "Bengaluru",
+                    "payment_mode": "UPI",
+                    "promised_eta_min": 30,
+                    "actual_delivery_min": 134,
+                    "delay_min": 104,
+                    "order_value_inr": 406,
+                    "membership_level": "Gold"
+                }
+            },
+            {
+                "thought": "Calculate policy-based delay compensation.",
+                "action": "check_delay_compensation",
+                "action_input": {
+                    "order_id": "ORD000266"
+                },
+                "observation": {
+                    "order_id": "ORD000266",
+                    "delay_min": 104,
+                    "compensation_inr": 100,
+                    "policy_id": "P01"
+                }
+            },
+            {
+                "thought": "Assess refund request risk for internal review.",
+                "action": "predict_refund_risk",
+                "action_input": {
+                    "order_id": "ORD000266"
+                },
+                "observation": {
+                    "order_id": "ORD000266",
+                    "risk_probability": 0.7403106689453125,
+                    "risk_threshold": 0.2,
+                    "is_risky": true
+                }
+            }
+        ],
+        "perception": {
+            "raw_text": "ORD000266 was delivered so late, what do I get? (promised 30, actual 134 minutes)",
+            "message": "ORD000266 was delivered so late, what do I get? (promised 30, actual 134 minutes)",
+            "valid_ids": [
+                "ORD000266"
+            ],
+            "invalid_ids": [],
+            "order_id": "ORD000266",
+            "category": "late_delivery",
+            "confidence": 0.7721138596534729
+        },
+        "decision": {
+            "route": "order_tools",
+            "thought": "Explicit order ID requires order lookup.",
+            "order_id": "ORD000266"
+        },
+        "recalled_turns": [],
+        "context_before": {
+            "buffer_messages": 0,
+            "buffer_tokens": 0,
+            "prompt_messages": 0,
+            "prompt_tokens": 0,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        },
+        "context_after": {
+            "buffer_messages": 2,
+            "buffer_tokens": 41,
+            "prompt_messages": 2,
+            "prompt_tokens": 41,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        }
+    },
+    {
+        "case": 2,
+        "user_message": "Order ORD000047 arrived late (promised 41, actual 99)",
+        "answer": "Order ORD000047 was delivered in 99 minutes against a promised 41 minutes. It arrived 58 minutes late. Your order qualifies for a 50 INR wallet credit. [P01]",
+        "trace": [
+            {
+                "thought": "Verify that the requested order exists.",
+                "action": "get_order_details",
+                "action_input": {
+                    "order_id": "ORD000047"
+                },
+                "observation": {
+                    "order_id": "ORD000047",
+                    "city": "Bengaluru",
+                    "payment_mode": "UPI",
+                    "promised_eta_min": 41,
+                    "actual_delivery_min": 99,
+                    "delay_min": 58,
+                    "order_value_inr": 751,
+                    "membership_level": "Silver"
+                }
+            },
+            {
+                "thought": "Calculate policy-based delay compensation.",
+                "action": "check_delay_compensation",
+                "action_input": {
+                    "order_id": "ORD000047"
+                },
+                "observation": {
+                    "order_id": "ORD000047",
+                    "delay_min": 58,
+                    "compensation_inr": 50,
+                    "policy_id": "P01"
+                }
+            },
+            {
+                "thought": "Assess refund request risk for internal review.",
+                "action": "predict_refund_risk",
+                "action_input": {
+                    "order_id": "ORD000047"
+                },
+                "observation": {
+                    "order_id": "ORD000047",
+                    "risk_probability": 0.5352855920791626,
+                    "risk_threshold": 0.2,
+                    "is_risky": true
+                }
+            }
+        ],
+        "perception": {
+            "raw_text": "Order ORD000047 arrived late (promised 41, actual 99)",
+            "message": "Order ORD000047 arrived late (promised 41, actual 99)",
+            "valid_ids": [
+                "ORD000047"
+            ],
+            "invalid_ids": [],
+            "order_id": "ORD000047",
+            "category": "late_delivery",
+            "confidence": 0.7806628346443176
+        },
+        "decision": {
+            "route": "order_tools",
+            "thought": "Explicit order ID requires order lookup.",
+            "order_id": "ORD000047"
+        },
+        "recalled_turns": [],
+        "context_before": {
+            "buffer_messages": 0,
+            "buffer_tokens": 0,
+            "prompt_messages": 0,
+            "prompt_tokens": 0,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        },
+        "context_after": {
+            "buffer_messages": 2,
+            "buffer_tokens": 35,
+            "prompt_messages": 2,
+            "prompt_tokens": 35,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        }
+    },
+    {
+        "case": 3,
+        "user_message": "ORD000009 reached after a long wait (promised 37, actual 67)",
+        "answer": "Order ORD000009 was delivered in 67 minutes against a promised 37 minutes. It arrived 30 minutes late. Your order qualifies for a 50 INR wallet credit. [P01]",
+        "trace": [
+            {
+                "thought": "Verify that the requested order exists.",
+                "action": "get_order_details",
+                "action_input": {
+                    "order_id": "ORD000009"
+                },
+                "observation": {
+                    "order_id": "ORD000009",
+                    "city": "Coimbatore",
+                    "payment_mode": "Card",
+                    "promised_eta_min": 37,
+                    "actual_delivery_min": 67,
+                    "delay_min": 30,
+                    "order_value_inr": 204,
+                    "membership_level": "Gold"
+                }
+            },
+            {
+                "thought": "Calculate policy-based delay compensation.",
+                "action": "check_delay_compensation",
+                "action_input": {
+                    "order_id": "ORD000009"
+                },
+                "observation": {
+                    "order_id": "ORD000009",
+                    "delay_min": 30,
+                    "compensation_inr": 50,
+                    "policy_id": "P01"
+                }
+            },
+            {
+                "thought": "Assess refund request risk for internal review.",
+                "action": "predict_refund_risk",
+                "action_input": {
+                    "order_id": "ORD000009"
+                },
+                "observation": {
+                    "order_id": "ORD000009",
+                    "risk_probability": 0.2475750744342804,
+                    "risk_threshold": 0.2,
+                    "is_risky": true
+                }
+            }
+        ],
+        "perception": {
+            "raw_text": "ORD000009 reached after a long wait (promised 37, actual 67)",
+            "message": "ORD000009 reached after a long wait (promised 37, actual 67)",
+            "valid_ids": [
+                "ORD000009"
+            ],
+            "invalid_ids": [],
+            "order_id": "ORD000009",
+            "category": "late_delivery",
+            "confidence": 0.8843621015548706
+        },
+        "decision": {
+            "route": "order_tools",
+            "thought": "Explicit order ID requires order lookup.",
+            "order_id": "ORD000009"
+        },
+        "recalled_turns": [],
+        "context_before": {
+            "buffer_messages": 0,
+            "buffer_tokens": 0,
+            "prompt_messages": 0,
+            "prompt_tokens": 0,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        },
+        "context_after": {
+            "buffer_messages": 2,
+            "buffer_tokens": 37,
+            "prompt_messages": 2,
+            "prompt_tokens": 37,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        }
+    },
+    {
+        "case": 4,
+        "user_message": "ORD000001 was a bit late (promised 31, actual 60)",
+        "answer": "Order ORD000001 was delivered in 60 minutes against a promised 31 minutes. It arrived 29 minutes late. Delay compensation is 0 INR under the policy. [P01]",
+        "trace": [
+            {
+                "thought": "Verify that the requested order exists.",
+                "action": "get_order_details",
+                "action_input": {
+                    "order_id": "ORD000001"
+                },
+                "observation": {
+                    "order_id": "ORD000001",
+                    "city": "Bengaluru",
+                    "payment_mode": "UPI",
+                    "promised_eta_min": 31,
+                    "actual_delivery_min": 60,
+                    "delay_min": 29,
+                    "order_value_inr": 334,
+                    "membership_level": "Gold"
+                }
+            },
+            {
+                "thought": "Calculate policy-based delay compensation.",
+                "action": "check_delay_compensation",
+                "action_input": {
+                    "order_id": "ORD000001"
+                },
+                "observation": {
+                    "order_id": "ORD000001",
+                    "delay_min": 29,
+                    "compensation_inr": 0,
+                    "policy_id": "P01"
+                }
+            },
+            {
+                "thought": "Assess refund request risk for internal review.",
+                "action": "predict_refund_risk",
+                "action_input": {
+                    "order_id": "ORD000001"
+                },
+                "observation": {
+                    "order_id": "ORD000001",
+                    "risk_probability": 0.21857765316963196,
+                    "risk_threshold": 0.2,
+                    "is_risky": true
+                }
+            }
+        ],
+        "perception": {
+            "raw_text": "ORD000001 was a bit late (promised 31, actual 60)",
+            "message": "ORD000001 was a bit late (promised 31, actual 60)",
+            "valid_ids": [
+                "ORD000001"
+            ],
+            "invalid_ids": [],
+            "order_id": "ORD000001",
+            "category": "late_delivery",
+            "confidence": 0.7260906100273132
+        },
+        "decision": {
+            "route": "order_tools",
+            "thought": "Explicit order ID requires order lookup.",
+            "order_id": "ORD000001"
+        },
+        "recalled_turns": [],
+        "context_before": {
+            "buffer_messages": 0,
+            "buffer_tokens": 0,
+            "prompt_messages": 0,
+            "prompt_tokens": 0,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        },
+        "context_after": {
+            "buffer_messages": 2,
+            "buffer_tokens": 35,
+            "prompt_messages": 2,
+            "prompt_tokens": 35,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        }
+    },
+    {
+        "case": 5,
+        "user_message": "ORD000002 was fine, just checking the status (promised 29, actual 37)",
+        "answer": "Order ORD000002 was delivered in 37 minutes against a promised 29 minutes. It arrived 8 minutes late. Delay compensation is 0 INR under the policy. [P01]",
+        "trace": [
+            {
+                "thought": "Verify that the requested order exists.",
+                "action": "get_order_details",
+                "action_input": {
+                    "order_id": "ORD000002"
+                },
+                "observation": {
+                    "order_id": "ORD000002",
+                    "city": "Hyderabad",
+                    "payment_mode": "UPI",
+                    "promised_eta_min": 29,
+                    "actual_delivery_min": 37,
+                    "delay_min": 8,
+                    "order_value_inr": 688,
+                    "membership_level": "Silver"
+                }
+            },
+            {
+                "thought": "Calculate policy-based delay compensation.",
+                "action": "check_delay_compensation",
+                "action_input": {
+                    "order_id": "ORD000002"
+                },
+                "observation": {
+                    "order_id": "ORD000002",
+                    "delay_min": 8,
+                    "compensation_inr": 0,
+                    "policy_id": "P01"
+                }
+            },
+            {
+                "thought": "Assess refund request risk for internal review.",
+                "action": "predict_refund_risk",
+                "action_input": {
+                    "order_id": "ORD000002"
+                },
+                "observation": {
+                    "order_id": "ORD000002",
+                    "risk_probability": 0.0817241370677948,
+                    "risk_threshold": 0.2,
+                    "is_risky": false
+                }
+            }
+        ],
+        "perception": {
+            "raw_text": "ORD000002 was fine, just checking the status (promised 29, actual 37)",
+            "message": "ORD000002 was fine, just checking the status (promised 29, actual 37)",
+            "valid_ids": [
+                "ORD000002"
+            ],
+            "invalid_ids": [],
+            "order_id": "ORD000002",
+            "category": "late_delivery",
+            "confidence": 0.4593205451965332
+        },
+        "decision": {
+            "route": "order_tools",
+            "thought": "Explicit order ID requires order lookup.",
+            "order_id": "ORD000002"
+        },
+        "recalled_turns": [],
+        "context_before": {
+            "buffer_messages": 0,
+            "buffer_tokens": 0,
+            "prompt_messages": 0,
+            "prompt_tokens": 0,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        },
+        "context_after": {
+            "buffer_messages": 2,
+            "buffer_tokens": 37,
+            "prompt_messages": 2,
+            "prompt_tokens": 37,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        }
+    },
+    {
+        "case": 6,
+        "user_message": "ORD999999 never reached me",
+        "answer": "Sorry, I could not find order ORD999999. Please check your order ID.",
+        "trace": [
+            {
+                "thought": "Verify that the requested order exists.",
+                "action": "get_order_details",
+                "action_input": {
+                    "order_id": "ORD999999"
+                },
+                "observation": {
+                    "error": "Order ORD999999 not found."
+                }
+            }
+        ],
+        "perception": {
+            "raw_text": "ORD999999 never reached me",
+            "message": "ORD999999 never reached me",
+            "valid_ids": [
+                "ORD999999"
+            ],
+            "invalid_ids": [],
+            "order_id": "ORD999999",
+            "category": "late_delivery",
+            "confidence": 0.7310159206390381
+        },
+        "decision": {
+            "route": "order_tools",
+            "thought": "Explicit order ID requires order lookup.",
+            "order_id": "ORD999999"
+        },
+        "recalled_turns": [],
+        "context_before": {
+            "buffer_messages": 0,
+            "buffer_tokens": 0,
+            "prompt_messages": 0,
+            "prompt_tokens": 0,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        },
+        "context_after": {
+            "buffer_messages": 2,
+            "buffer_tokens": 16,
+            "prompt_messages": 2,
+            "prompt_tokens": 16,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        }
+    },
+    {
+        "case": 7,
+        "user_message": "Where is ORD00026?",
+        "answer": "Please provide a valid order ID starting with ORD followed by six digits.",
+        "trace": [],
+        "perception": {
+            "raw_text": "Where is ORD00026?",
+            "message": "Where is ORD00026?",
+            "valid_ids": [],
+            "invalid_ids": [
+                "ORD00026"
+            ],
+            "order_id": null,
+            "category": null,
+            "confidence": null
+        },
+        "decision": {
+            "route": "refuse",
+            "thought": "Malformed order ID detected.",
+            "order_id": null
+        },
+        "recalled_turns": [],
+        "context_before": {
+            "buffer_messages": 0,
+            "buffer_tokens": 0,
+            "prompt_messages": 0,
+            "prompt_tokens": 0,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        },
+        "context_after": {
+            "buffer_messages": 0,
+            "buffer_tokens": 0,
+            "prompt_messages": 0,
+            "prompt_tokens": 0,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        }
+    },
+    {
+        "case": 8,
+        "user_message": "How long does a card refund take?",
+        "answer": "Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start when the refund is approved, not when the order was placed. [P02]",
+        "trace": [
+            {
+                "thought": "Retrieve relevant company policy sections.",
+                "action": "search_policy",
+                "action_input": {
+                    "query": "How long does a card refund take?"
+                },
+                "observation": {
+                    "query": "How long does a card refund take?",
+                    "results": [
+                        {
+                            "chunk_id": "P02",
+                            "policy_id": "P02",
+                            "text": "## P02 - Refund Timelines\nApproved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start when the refund is approved, not when the order was placed.\n\n",
+                            "start": 329,
+                            "end": 607,
+                            "score": 0.722183362452222
+                        },
+                        {
+                            "chunk_id": "P01",
+                            "policy_id": "P01",
+                            "text": "## P01 - Late Delivery Compensation\nWhen an order arrives 30 minutes or more after the promised ETA, the customer receives a 50 INR wallet credit. When it arrives 60 minutes or more after the promised ETA, the credit is 100 INR. Credits are added automatically within 24 hours and do not need a request.\n\n",
+                            "start": 24,
+                            "end": 329,
+                            "score": 0.37895648131688114
+                        },
+                        {
+                            "chunk_id": "P05",
+                            "policy_id": "P05",
+                            "text": "## P05 - Failed Payments with Amount Deducted\nIf money is deducted but the order is not confirmed, the amount is reversed automatically within 48 hours. If the reversal has not appeared after 48 hours, the customer should contact care with the transaction reference.\n\n",
+                            "start": 1095,
+                            "end": 1363,
+                            "score": 0.37238786154530684
+                        }
+                    ]
+                }
+            }
+        ],
+        "perception": {
+            "raw_text": "How long does a card refund take?",
+            "message": "How long does a card refund take?",
+            "valid_ids": [],
+            "invalid_ids": [],
+            "order_id": null,
+            "category": "refund_status",
+            "confidence": 0.88355553150177
+        },
+        "decision": {
+            "route": "policy_search",
+            "thought": "No order-specific or memory action required. Ticket category: refund_status.",
+            "order_id": null
+        },
+        "recalled_turns": [],
+        "context_before": {
+            "buffer_messages": 0,
+            "buffer_tokens": 0,
+            "prompt_messages": 0,
+            "prompt_tokens": 0,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        },
+        "context_after": {
+            "buffer_messages": 2,
+            "buffer_tokens": 52,
+            "prompt_messages": 2,
+            "prompt_tokens": 52,
+            "max_context_tokens": 150,
+            "dropped_messages": 0,
+            "older_turns_dropped": false
+        }
+    }
+]

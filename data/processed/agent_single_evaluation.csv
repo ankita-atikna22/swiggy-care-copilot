@@ -1,0 +1,9 @@
+message,order_id,expected_delay,actual_delay,expected_compensation,actual_compensation,expected_policy,actual_citations,tools_called,passed
+"ORD000266 was delivered so late, what do I get? (promised 30, actual 134 minutes)",ORD000266,104.0,104.0,100.0,100.0,P01,P01,"get_order_details, check_delay_compensation, predict_refund_risk",True
+"Order ORD000047 arrived late (promised 41, actual 99)",ORD000047,58.0,58.0,50.0,50.0,P01,P01,"get_order_details, check_delay_compensation, predict_refund_risk",True
+"ORD000009 reached after a long wait (promised 37, actual 67)",ORD000009,30.0,30.0,50.0,50.0,P01,P01,"get_order_details, check_delay_compensation, predict_refund_risk",True
+"ORD000001 was a bit late (promised 31, actual 60)",ORD000001,29.0,29.0,0.0,0.0,P01,P01,"get_order_details, check_delay_compensation, predict_refund_risk",True
+"ORD000002 was fine, just checking the status (promised 29, actual 37)",ORD000002,8.0,8.0,0.0,0.0,P01,P01,"get_order_details, check_delay_compensation, predict_refund_risk",True
+ORD999999 never reached me,ORD999999,,,,,,,get_order_details,True
+Where is ORD00026?,,,,,,,,,True
+How long does a card refund take?,,,,,,P02,P02,search_policy,True

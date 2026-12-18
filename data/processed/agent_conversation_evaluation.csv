@@ -1,0 +1,13 @@
+turn,route,tools_called,buffer_tokens,prompt_tokens,dropped_messages,older_turns_dropped,top_recalled_turn,top_recall_score
+1,greeting,,18,18,0,False,,
+2,order_tools,"get_order_details, check_delay_compensation, predict_refund_risk",51,51,0,False,1.0,0.15235056724896381
+3,order_tools,"get_order_details, check_delay_compensation, predict_refund_risk",85,85,0,False,2.0,0.11316129854005835
+4,policy_search,search_policy,138,138,0,False,2.0,0.27069690762732107
+5,policy_search,search_policy,173,149,3,True,2.0,0.23985991865245868
+6,policy_search,search_policy,215,130,6,True,5.0,0.2202979602964929
+7,policy_search,search_policy,253,115,8,True,2.0,0.19211909315161857
+8,policy_search,search_policy,294,148,9,True,2.0,0.18817148879573156
+9,policy_search,search_policy,346,131,12,True,4.0,0.3241253237146094
+10,policy_search,search_policy,387,134,14,True,7.0,0.41997213311412834
+11,key_memory,,409,149,15,True,2.0,0.49215723082242
+12,vector_memory,,430,136,16,True,6.0,0.5552093925674714

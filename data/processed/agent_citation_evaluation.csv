@@ -1,0 +1,12 @@
+turn,expected,actual,passed
+2,P01,P01,True
+3,P01,P01,True
+4,P02,P02,True
+5,P08,P08,True
+6,P09,P09,True
+7,P11,P11,True
+8,P10,P10,True
+9,P07,P07,True
+10,P06,P06,True
+11,MEMORY,MEMORY,True
+12,MEMORY,MEMORY,True
