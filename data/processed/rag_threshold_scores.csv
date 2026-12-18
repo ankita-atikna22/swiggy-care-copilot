@@ -1,0 +1,16 @@
+question_id,question,scope,expected_policy,top1_policy,top1_score,correct_policy
+1,"My food reached after an hour, do I get anything for the wait?",in_scope,P01,P04,0.4459985635455996,False
+2,How long until the money is back in my bank account after cancelling?,in_scope,P02,P02,0.5339589408485511,True
+3,They forgot to include my raita,in_scope,P03,P03,0.3079878941495804,True
+4,The biryani was stone cold and soggy when it arrived,in_scope,P04,P04,0.2762817649973491,True
+5,Amount debited from my UPI but the order did not go through,in_scope,P05,P05,0.5190163431227574,True
+6,Can I pay by cash for a 3000 rupee order?,in_scope,P06,P06,0.5506561813759603,True
+7,"I changed my mind right after placing the order, any charge?",in_scope,P07,P07,0.40878840034130626,True
+8,Can I use two coupons together?,in_scope,P08,P08,0.42464948866976493,True
+9,I got a new SIM and need to update my registered number,in_scope,P09,P09,0.49053797720519327,True
+10,The app freezes whenever I open the cart,in_scope,P10,P10,0.5306210264417927,True
+11,Do Gold members pay delivery fee on small orders?,in_scope,P11,P11,0.6622872511343273,True
+12,"Nobody solved my issue for three days, who do I talk to?",in_scope,P12,P03,0.33223646747108143,False
+13,What is the capital of Australia?,out_of_scope,,P11,0.02069253387499232,False
+14,Recommend a good laptop under 60000 rupees,out_of_scope,,P10,0.13807447154684394,False
+15,How do I invest in mutual funds?,out_of_scope,,P02,0.046191319927934675,False
