@@ -256,7 +256,7 @@ def append_evaluation_report():
         "",
         "### Single-Message Evaluation Table",
         "",
-        single.fillna("N/A").to_markdown(index=False),
+        single.astype(object).fillna("N/A").to_markdown(index=False),
         "",
         "### Evaluation Artifacts",
         "",

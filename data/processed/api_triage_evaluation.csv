@@ -1,0 +1,14 @@
+case,expected_status,actual_status,response_time_ms,passed
+app_or_account,200,200,14.31,True
+food_quality,200,200,6.827,True
+late_delivery,200,200,6.104,True
+payment_failure,200,200,5.428,True
+refund_status,200,200,6.032,True
+wrong_or_missing_item,200,200,5.760000000000001,True
+Empty text,422,422,5.744,True
+Whitespace,422,422,0.9600000000000001,True
+Numerical text,422,422,0.608,True
+Null text,422,422,0.608,True
+Missing text,422,422,0.51,True
+Excessive length,422,422,0.5,True
+Extra field,422,422,0.593,True

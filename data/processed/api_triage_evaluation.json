@@ -1,0 +1,261 @@
+[
+    {
+        "case": "app_or_account",
+        "request": {
+            "text": "My app keeps crashing when I open it."
+        },
+        "response": {
+            "category": "app_or_account",
+            "confidence": 0.9472924470901489
+        },
+        "expected_category": "app_or_account",
+        "expected_status": 200,
+        "actual_status": 200,
+        "response_time_ms": 14.31,
+        "passed": true
+    },
+    {
+        "case": "food_quality",
+        "request": {
+            "text": "My food arrived cold and stale."
+        },
+        "response": {
+            "category": "food_quality",
+            "confidence": 0.8297012448310852
+        },
+        "expected_category": "food_quality",
+        "expected_status": 200,
+        "actual_status": 200,
+        "response_time_ms": 6.827,
+        "passed": true
+    },
+    {
+        "case": "late_delivery",
+        "request": {
+            "text": "My order arrived an hour late."
+        },
+        "response": {
+            "category": "late_delivery",
+            "confidence": 0.8934772610664368
+        },
+        "expected_category": "late_delivery",
+        "expected_status": 200,
+        "actual_status": 200,
+        "response_time_ms": 6.104,
+        "passed": true
+    },
+    {
+        "case": "payment_failure",
+        "request": {
+            "text": "Money was deducted but my order failed."
+        },
+        "response": {
+            "category": "payment_failure",
+            "confidence": 0.820610761642456
+        },
+        "expected_category": "payment_failure",
+        "expected_status": 200,
+        "actual_status": 200,
+        "response_time_ms": 5.428,
+        "passed": true
+    },
+    {
+        "case": "refund_status",
+        "request": {
+            "text": "When will I receive my refund?"
+        },
+        "response": {
+            "category": "refund_status",
+            "confidence": 0.95621657371521
+        },
+        "expected_category": "refund_status",
+        "expected_status": 200,
+        "actual_status": 200,
+        "response_time_ms": 6.032,
+        "passed": true
+    },
+    {
+        "case": "wrong_or_missing_item",
+        "request": {
+            "text": "One burger is missing from my order."
+        },
+        "response": {
+            "category": "wrong_or_missing_item",
+            "confidence": 0.7920972108840942
+        },
+        "expected_category": "wrong_or_missing_item",
+        "expected_status": 200,
+        "actual_status": 200,
+        "response_time_ms": 5.760000000000001,
+        "passed": true
+    },
+    {
+        "case": "Empty text",
+        "request": {
+            "text": ""
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_too_short",
+                    "loc": [
+                        "body",
+                        "text"
+                    ],
+                    "msg": "String should have at least 1 character",
+                    "input": "",
+                    "ctx": {
+                        "min_length": 1
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 5.744,
+        "passed": true
+    },
+    {
+        "case": "Whitespace",
+        "request": {
+            "text": "   "
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_too_short",
+                    "loc": [
+                        "body",
+                        "text"
+                    ],
+                    "msg": "String should have at least 1 character",
+                    "input": "   ",
+                    "ctx": {
+                        "min_length": 1
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.9600000000000001,
+        "passed": true
+    },
+    {
+        "case": "Numerical text",
+        "request": {
+            "text": 123
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_type",
+                    "loc": [
+                        "body",
+                        "text"
+                    ],
+                    "msg": "Input should be a valid string",
+                    "input": 123
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.608,
+        "passed": true
+    },
+    {
+        "case": "Null text",
+        "request": {
+            "text": null
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_type",
+                    "loc": [
+                        "body",
+                        "text"
+                    ],
+                    "msg": "Input should be a valid string",
+                    "input": null
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.608,
+        "passed": true
+    },
+    {
+        "case": "Missing text",
+        "request": {},
+        "response": {
+            "detail": [
+                {
+                    "type": "missing",
+                    "loc": [
+                        "body",
+                        "text"
+                    ],
+                    "msg": "Field required",
+                    "input": {}
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.51,
+        "passed": true
+    },
+    {
+        "case": "Excessive length",
+        "request": {
+            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_too_long",
+                    "loc": [
+                        "body",
+                        "text"
+                    ],
+                    "msg": "String should have at most 2000 characters",
+                    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "ctx": {
+                        "max_length": 2000
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.5,
+        "passed": true
+    },
+    {
+        "case": "Extra field",
+        "request": {
+            "text": "Late order",
+            "extra": true
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "extra_forbidden",
+                    "loc": [
+                        "body",
+                        "extra"
+                    ],
+                    "msg": "Extra inputs are not permitted",
+                    "input": true
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.593,
+        "passed": true
+    }
+]

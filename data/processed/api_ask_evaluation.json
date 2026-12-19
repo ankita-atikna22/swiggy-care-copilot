@@ -1,0 +1,334 @@
+[
+    {
+        "case": "Empty message",
+        "request": {
+            "message": "",
+            "session_id": "test"
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_too_short",
+                    "loc": [
+                        "body",
+                        "message"
+                    ],
+                    "msg": "String should have at least 1 character",
+                    "input": "",
+                    "ctx": {
+                        "min_length": 1
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 9.268,
+        "passed": true
+    },
+    {
+        "case": "Whitespace message",
+        "request": {
+            "message": "   ",
+            "session_id": "test"
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_too_short",
+                    "loc": [
+                        "body",
+                        "message"
+                    ],
+                    "msg": "String should have at least 1 character",
+                    "input": "   ",
+                    "ctx": {
+                        "min_length": 1
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.725,
+        "passed": true
+    },
+    {
+        "case": "Empty session ID",
+        "request": {
+            "message": "Hello",
+            "session_id": ""
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_too_short",
+                    "loc": [
+                        "body",
+                        "session_id"
+                    ],
+                    "msg": "String should have at least 1 character",
+                    "input": "",
+                    "ctx": {
+                        "min_length": 1
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.503,
+        "passed": true
+    },
+    {
+        "case": "Whitespace session ID",
+        "request": {
+            "message": "Hello",
+            "session_id": "   "
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_too_short",
+                    "loc": [
+                        "body",
+                        "session_id"
+                    ],
+                    "msg": "String should have at least 1 character",
+                    "input": "   ",
+                    "ctx": {
+                        "min_length": 1
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.503,
+        "passed": true
+    },
+    {
+        "case": "Missing session ID",
+        "request": {
+            "message": "Hello"
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "missing",
+                    "loc": [
+                        "body",
+                        "session_id"
+                    ],
+                    "msg": "Field required",
+                    "input": {
+                        "message": "Hello"
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.477,
+        "passed": true
+    },
+    {
+        "case": "Missing message",
+        "request": {
+            "session_id": "test"
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "missing",
+                    "loc": [
+                        "body",
+                        "message"
+                    ],
+                    "msg": "Field required",
+                    "input": {
+                        "session_id": "test"
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.435,
+        "passed": true
+    },
+    {
+        "case": "Numerical message",
+        "request": {
+            "message": 123,
+            "session_id": "test"
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_type",
+                    "loc": [
+                        "body",
+                        "message"
+                    ],
+                    "msg": "Input should be a valid string",
+                    "input": 123
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 2.162,
+        "passed": true
+    },
+    {
+        "case": "Long message",
+        "request": {
+            "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "session_id": "test"
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_too_long",
+                    "loc": [
+                        "body",
+                        "message"
+                    ],
+                    "msg": "String should have at most 2000 characters",
+                    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "ctx": {
+                        "max_length": 2000
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.58,
+        "passed": true
+    },
+    {
+        "case": "Long session ID",
+        "request": {
+            "message": "Hello",
+            "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "string_too_long",
+                    "loc": [
+                        "body",
+                        "session_id"
+                    ],
+                    "msg": "String should have at most 100 characters",
+                    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "ctx": {
+                        "max_length": 100
+                    }
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 0.9359999999999999,
+        "passed": true
+    },
+    {
+        "case": "Extra field",
+        "request": {
+            "message": "Hello",
+            "session_id": "test",
+            "extra": true
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "extra_forbidden",
+                    "loc": [
+                        "body",
+                        "extra"
+                    ],
+                    "msg": "Extra inputs are not permitted",
+                    "input": true
+                }
+            ]
+        },
+        "expected_status": 422,
+        "actual_status": 422,
+        "response_time_ms": 3.497,
+        "passed": true
+    },
+    {
+        "case": "Malformed order ID",
+        "request": {
+            "message": "Where is ORD00026?",
+            "session_id": "malformed-636257293c4f49369bcbb7fb0d1b875a"
+        },
+        "response": {
+            "answer": "Please provide a valid order ID starting with ORD followed by six digits.",
+            "trace": []
+        },
+        "expected_status": 200,
+        "actual_status": 200,
+        "response_time_ms": 7.865,
+        "passed": true
+    },
+    {
+        "case": "Unknown order ID",
+        "request": {
+            "message": "ORD999999 never reached me",
+            "session_id": "unknown-e71896693a9045b9be89e86366df98be"
+        },
+        "response": {
+            "answer": "Sorry, I could not find order ORD999999. Please check your order ID.",
+            "trace": [
+                {
+                    "thought": "Verify that the requested order exists.",
+                    "action": "get_order_details",
+                    "action_input": {
+                        "order_id": "ORD999999"
+                    },
+                    "observation": {
+                        "error": "Order ORD999999 not found."
+                    }
+                }
+            ]
+        },
+        "expected_status": 200,
+        "actual_status": 200,
+        "response_time_ms": 47.009,
+        "passed": true
+    },
+    {
+        "case": "Session isolation",
+        "request": {
+            "message": "What is my name?",
+            "session_id": "isolated-a83e43d07e5940ef86378cfd1827c7cd"
+        },
+        "response": {
+            "answer": "I do not have that information in our conversation yet. [MEMORY]",
+            "trace": []
+        },
+        "expected_status": 200,
+        "actual_status": 200,
+        "response_time_ms": 21.587,
+        "passed": true
+    },
+    {
+        "case": "Server recovery",
+        "request": {
+            "message": "What is my name?",
+            "session_id": "evaluation-b37a5299cbf74b12afe70bf873b48287"
+        },
+        "response": {
+            "answer": "Your name is Aarav. [MEMORY]",
+            "trace": []
+        },
+        "expected_status": 200,
+        "actual_status": 200,
+        "response_time_ms": 36.283,
+        "passed": true
+    }
+]

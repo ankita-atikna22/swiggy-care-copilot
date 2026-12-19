@@ -1,0 +1,344 @@
+[
+    {
+        "test": "Sample order",
+        "method": "POST",
+        "endpoint": "/predict-risk",
+        "request": {
+            "order_id": "ORD001627",
+            "customer_id": "C0878",
+            "order_date": "2026-03-16",
+            "order_hour": 22,
+            "city": "Mumbai",
+            "city_tier": "Metro",
+            "cuisine_category": "Biryani",
+            "membership_level": "Silver",
+            "payment_mode": "UPI",
+            "weather": "Clear",
+            "items_count": 4,
+            "order_value_inr": 864,
+            "delivery_distance_km": 3.0,
+            "promised_eta_min": 33,
+            "actual_delivery_min": 57,
+            "restaurant_rating": 3.4,
+            "customer_age": 29.0,
+            "customer_tenure_days": 654,
+            "orders_last_90d": 4,
+            "avg_order_value_inr": 766,
+            "is_high_value_order": true
+        },
+        "response": {
+            "risk_probability": 0.23236770927906036,
+            "risk_threshold": 0.2,
+            "is_risky": true
+        },
+        "status_code": 200,
+        "expected_status": 200,
+        "response_time_ms": 18.694,
+        "passed": true
+    },
+    {
+        "test": "High-risk order",
+        "method": "POST",
+        "endpoint": "/predict-risk",
+        "request": {
+            "order_id": "ORD000266",
+            "customer_id": "C0861",
+            "order_date": "2026-05-08",
+            "order_hour": 22,
+            "city": "Bengaluru",
+            "city_tier": "Metro",
+            "cuisine_category": "North Indian",
+            "membership_level": "Gold",
+            "payment_mode": "UPI",
+            "weather": "Clear",
+            "items_count": 2,
+            "order_value_inr": 406,
+            "delivery_distance_km": 2.5,
+            "promised_eta_min": 30,
+            "actual_delivery_min": 134,
+            "restaurant_rating": 3.7,
+            "customer_age": 35.0,
+            "customer_tenure_days": 899,
+            "orders_last_90d": 15,
+            "avg_order_value_inr": 338,
+            "is_high_value_order": false
+        },
+        "response": {
+            "risk_probability": 0.7403106689453125,
+            "risk_threshold": 0.2,
+            "is_risky": true
+        },
+        "status_code": 200,
+        "expected_status": 200,
+        "response_time_ms": 25.807,
+        "passed": true
+    },
+    {
+        "test": "Low-risk order",
+        "method": "POST",
+        "endpoint": "/predict-risk",
+        "request": {
+            "order_id": "ORD000002",
+            "customer_id": "C0973",
+            "order_date": "2026-06-02",
+            "order_hour": 16,
+            "city": "Hyderabad",
+            "city_tier": "Metro",
+            "cuisine_category": "Fast Food",
+            "membership_level": "Silver",
+            "payment_mode": "UPI",
+            "weather": "Rain",
+            "items_count": 6,
+            "order_value_inr": 688,
+            "delivery_distance_km": 3.5,
+            "promised_eta_min": 29,
+            "actual_delivery_min": 37,
+            "restaurant_rating": 3.2,
+            "customer_age": 26.0,
+            "customer_tenure_days": 347,
+            "orders_last_90d": 8,
+            "avg_order_value_inr": 811,
+            "is_high_value_order": false
+        },
+        "response": {
+            "risk_probability": 0.0817241370677948,
+            "risk_threshold": 0.2,
+            "is_risky": false
+        },
+        "status_code": 200,
+        "expected_status": 200,
+        "response_time_ms": 15.357000000000001,
+        "passed": true
+    },
+    {
+        "test": "Zero ETA",
+        "method": "POST",
+        "endpoint": "/predict-risk",
+        "request": {
+            "order_id": "ORD001627",
+            "customer_id": "C0878",
+            "order_date": "2026-03-16",
+            "order_hour": 22,
+            "city": "Mumbai",
+            "city_tier": "Metro",
+            "cuisine_category": "Biryani",
+            "membership_level": "Silver",
+            "payment_mode": "UPI",
+            "weather": "Clear",
+            "items_count": 4,
+            "order_value_inr": 864,
+            "delivery_distance_km": 3.0,
+            "promised_eta_min": 0,
+            "actual_delivery_min": 57,
+            "restaurant_rating": 3.4,
+            "customer_age": 29.0,
+            "customer_tenure_days": 654,
+            "orders_last_90d": 4,
+            "avg_order_value_inr": 766,
+            "is_high_value_order": true
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "greater_than",
+                    "loc": [
+                        "body",
+                        "promised_eta_min"
+                    ],
+                    "msg": "Input should be greater than 0",
+                    "input": 0,
+                    "ctx": {
+                        "gt": 0
+                    }
+                }
+            ]
+        },
+        "status_code": 422,
+        "expected_status": 422,
+        "response_time_ms": 3.061,
+        "passed": true
+    },
+    {
+        "test": "Target leakage",
+        "method": "POST",
+        "endpoint": "/predict-risk",
+        "request": {
+            "order_id": "ORD001627",
+            "customer_id": "C0878",
+            "order_date": "2026-03-16",
+            "order_hour": 22,
+            "city": "Mumbai",
+            "city_tier": "Metro",
+            "cuisine_category": "Biryani",
+            "membership_level": "Silver",
+            "payment_mode": "UPI",
+            "weather": "Clear",
+            "items_count": 4,
+            "order_value_inr": 864,
+            "delivery_distance_km": 3.0,
+            "promised_eta_min": 33,
+            "actual_delivery_min": 57,
+            "restaurant_rating": 3.4,
+            "customer_age": 29.0,
+            "customer_tenure_days": 654,
+            "orders_last_90d": 4,
+            "avg_order_value_inr": 766,
+            "is_high_value_order": true,
+            "refund_requested": 1
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "extra_forbidden",
+                    "loc": [
+                        "body",
+                        "refund_requested"
+                    ],
+                    "msg": "Extra inputs are not permitted",
+                    "input": 1
+                }
+            ]
+        },
+        "status_code": 422,
+        "expected_status": 422,
+        "response_time_ms": 2.996,
+        "passed": true
+    },
+    {
+        "test": "Unknown customer",
+        "method": "POST",
+        "endpoint": "/predict-risk",
+        "request": {
+            "order_id": "ORD001627",
+            "customer_id": "C9999",
+            "order_date": "2026-03-16",
+            "order_hour": 22,
+            "city": "Mumbai",
+            "city_tier": "Metro",
+            "cuisine_category": "Biryani",
+            "membership_level": "Silver",
+            "payment_mode": "UPI",
+            "weather": "Clear",
+            "items_count": 4,
+            "order_value_inr": 864,
+            "delivery_distance_km": 3.0,
+            "promised_eta_min": 33,
+            "actual_delivery_min": 57,
+            "restaurant_rating": 3.4,
+            "customer_age": 29.0,
+            "customer_tenure_days": 654,
+            "orders_last_90d": 4,
+            "avg_order_value_inr": 766,
+            "is_high_value_order": true
+        },
+        "response": {
+            "detail": "Unknown customer ID: C9999"
+        },
+        "status_code": 404,
+        "expected_status": 404,
+        "response_time_ms": 12.375,
+        "passed": true
+    },
+    {
+        "test": "Missing customer ID",
+        "method": "POST",
+        "endpoint": "/predict-risk",
+        "request": {
+            "order_id": "ORD001627",
+            "order_date": "2026-03-16",
+            "order_hour": 22,
+            "city": "Mumbai",
+            "city_tier": "Metro",
+            "cuisine_category": "Biryani",
+            "membership_level": "Silver",
+            "payment_mode": "UPI",
+            "weather": "Clear",
+            "items_count": 4,
+            "order_value_inr": 864,
+            "delivery_distance_km": 3.0,
+            "promised_eta_min": 33,
+            "actual_delivery_min": 57,
+            "restaurant_rating": 3.4,
+            "customer_age": 29.0,
+            "customer_tenure_days": 654,
+            "orders_last_90d": 4,
+            "avg_order_value_inr": 766,
+            "is_high_value_order": true
+        },
+        "response": {
+            "detail": [
+                {
+                    "type": "missing",
+                    "loc": [
+                        "body",
+                        "customer_id"
+                    ],
+                    "msg": "Field required",
+                    "input": {
+                        "order_id": "ORD001627",
+                        "order_date": "2026-03-16",
+                        "order_hour": 22,
+                        "city": "Mumbai",
+                        "city_tier": "Metro",
+                        "cuisine_category": "Biryani",
+                        "membership_level": "Silver",
+                        "payment_mode": "UPI",
+                        "weather": "Clear",
+                        "items_count": 4,
+                        "order_value_inr": 864,
+                        "delivery_distance_km": 3.0,
+                        "promised_eta_min": 33,
+                        "actual_delivery_min": 57,
+                        "restaurant_rating": 3.4,
+                        "customer_age": 29.0,
+                        "customer_tenure_days": 654,
+                        "orders_last_90d": 4,
+                        "avg_order_value_inr": 766,
+                        "is_high_value_order": true
+                    }
+                }
+            ]
+        },
+        "status_code": 422,
+        "expected_status": 422,
+        "response_time_ms": 3.193,
+        "passed": true
+    },
+    {
+        "test": "Recovery request",
+        "method": "POST",
+        "endpoint": "/predict-risk",
+        "request": {
+            "order_id": "ORD001627",
+            "customer_id": "C0878",
+            "order_date": "2026-03-16",
+            "order_hour": 22,
+            "city": "Mumbai",
+            "city_tier": "Metro",
+            "cuisine_category": "Biryani",
+            "membership_level": "Silver",
+            "payment_mode": "UPI",
+            "weather": "Clear",
+            "items_count": 4,
+            "order_value_inr": 864,
+            "delivery_distance_km": 3.0,
+            "promised_eta_min": 33,
+            "actual_delivery_min": 57,
+            "restaurant_rating": 3.4,
+            "customer_age": 29.0,
+            "customer_tenure_days": 654,
+            "orders_last_90d": 4,
+            "avg_order_value_inr": 766,
+            "is_high_value_order": true
+        },
+        "response": {
+            "risk_probability": 0.23236770927906036,
+            "risk_threshold": 0.2,
+            "is_risky": true
+        },
+        "status_code": 200,
+        "expected_status": 200,
+        "response_time_ms": 15.841999999999999,
+        "passed": true
+    }
+]

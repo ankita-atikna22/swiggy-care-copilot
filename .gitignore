@@ -1,6 +1,7 @@
 # Virtual environments
 .venv/
 .venv-1/
+.venv-verify/
 venv/
 
 # Python cache
